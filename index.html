@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChattyTur — Lightweight Bubble Chat for Chromebook</title>
+  <title>ChattyTur v1.2.0 — Lightweight Bubble Chat for Chromebook</title>
   <style>
     :root {
-      --bg: #070d19;
-      --card: #0f172a;
-      --card-2: #16213a;
-      --border: #1e293b;
-      --teal: #14b8a6;
-      --teal-bright: #2dd4bf;
-      --indigo: #4f46e5;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg: #0B1120;
+      --card: #131C2E;
+      --card-2: #1A2640;
+      --border: #1E293B;
+      --teal: #14B8A6;
+      --teal-bright: #2DD4BF;
+      --indigo: #4F46E5;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top center, #111f3d 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top center, #152342 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.5;
       padding: 24px 16px 64px;
@@ -31,7 +31,7 @@
     .safe-badge {
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #4ade80;
+      color: #4ADE80;
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
@@ -49,7 +49,7 @@
     .invite-banner h2 { margin: 0 0 6px; font-size: 20px; color: var(--teal-bright); }
     .invite-code-pill {
       display: inline-block; font-family: monospace; font-size: 18px; font-weight: 800;
-      background: #0f172a; border: 1px solid #334155; padding: 6px 14px; border-radius: 10px; margin: 8px 0;
+      background: #0B1120; border: 1px solid #334155; padding: 6px 14px; border-radius: 10px; margin: 8px 0;
     }
     .hero {
       text-align: center;
@@ -72,18 +72,28 @@
     .dl-btn:hover { transform: translateY(-2px); }
     .meta-row { margin-top: 14px; font-size: 13px; color: var(--muted); }
     .hash-box {
-      margin: 18px auto 0; max-width: 580px; background: #080f1e;
+      margin: 18px auto 0; max-width: 580px; background: #080E1A;
       border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #94A3B8;
     }
     .copy-btn {
       background: var(--card-2); color: var(--teal-bright);
       border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 6px;
       padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer;
     }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-top: 22px;
+    }
+    .feat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px;
+    }
+    .feat h3 { margin: 0 0 6px; font-size: 15px; color: var(--teal-bright); }
+    .feat p { margin: 0; font-size: 13px; color: var(--muted); }
     .steps {
-      margin-top: 24px; background: var(--card); border: 1px solid var(--border);
+      margin-top: 22px; background: var(--card); border: 1px solid var(--border);
       border-radius: 20px; padding: 24px;
     }
     .steps h2 { margin: 0 0 16px; font-size: 20px; }
@@ -93,7 +103,7 @@
       background: rgba(20, 184, 166, 0.18); color: var(--teal-bright);
       font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    code { background: #1e293b; color: #e2e8f0; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    code { background: #1E293B; color: #E2E8F0; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
   </style>
 </head>
 <body>
@@ -115,25 +125,25 @@
         </svg>
         <span>ChattyTur</span>
       </div>
-      <div class="safe-badge">✓ v1.1.0 • Verified Safe</div>
+      <div class="safe-badge">✓ v1.2.0 • Verified Safe</div>
     </nav>
 
     <div class="invite-banner" id="inviteBanner">
       <h2 id="invTitle">Group Chat Invite</h2>
-      <p id="invSub" style="margin:4px 0;color:#cbd5e1;font-size:14px;"></p>
+      <p id="invSub" style="margin:4px 0;color:#CBD5E1;font-size:14px;"></p>
       <div class="invite-code-pill" id="invCode"></div>
-      <p style="margin:6px 0 0;font-size:12.5px;color:#94a3b8;">If ChattyTur is already installed, this GC was added automatically! Otherwise download &amp; install ChattyTur below first, then re-open this link.</p>
+      <p style="margin:6px 0 0;font-size:12.5px;color:#94A3B8;">If ChattyTur is already installed, this GC was added automatically! Otherwise download &amp; install ChattyTur below first, then re-open this link.</p>
     </div>
 
     <section class="hero">
       <h1>Instant Bubble Chat on Every Tab</h1>
       <p class="sub">
-        Built for 4 GB RAM Chromebooks. Floats as a tiny 52 px bubble with <code>+1</code> unread badges,
-        founder-managed group chats, instant camera selfies, and file sharing.
+        Built for 4 GB RAM Chromebooks. Switch between <strong>Normal Mode</strong> (live sender popups &amp; chime)
+        and <strong>Performance Mode</strong> (ultra-low RAM), with per-user chat colors and seen/unseen read receipts.
       </p>
 
       <a class="dl-btn" href="./ChattyTur.zip" download="ChattyTur.zip">
-        ⬇ Download ChattyTur.zip (17.8 KB)
+        ⬇ Download ChattyTur.zip (23.1 KB)
       </a>
 
       <div class="meta-row">
@@ -141,10 +151,25 @@
       </div>
 
       <div class="hash-box">
-        <span>SHA-256: 61916b60ead20eb9014e642eb0ed42e1830ac5d5e380316495d3492f1775e44b</span>
-        <button class="copy-btn" onclick="navigator.clipboard.writeText('61916b60ead20eb9014e642eb0ed42e1830ac5d5e380316495d3492f1775e44b'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy Hash', 1500);">Copy Hash</button>
+        <span>SHA-256: b50a5d48712c766b8435ad6371a84ace5dd6facf601c140b02d513fed5352a21</span>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('b50a5d48712c766b8435ad6371a84ace5dd6facf601c140b02d513fed5352a21'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy Hash', 1500);">Copy Hash</button>
       </div>
     </section>
+
+    <div class="grid">
+      <div class="feat">
+        <h3>⚡ Performance &amp; ✨ Normal Modes</h3>
+        <p>Toggle right in the header: Performance unloads closed tab history for minimal RAM; Normal shows sender previews &amp; plays a chime.</p>
+      </div>
+      <div class="feat">
+        <h3>🎨 Per-Person Colors &amp; Read Receipts</h3>
+        <p>Anti-halation slate UI with distinct per-user colors and instant <code>✓✓ Seen / Unseen</code> tracking on every message.</p>
+      </div>
+      <div class="feat">
+        <h3>🖱️ Right-Click Bubble Controls</h3>
+        <p>Right-click the minimized bubble anytime to <strong>Mute</strong> notification chimes or <strong>Hide</strong> the bubble on your current tab.</p>
+      </div>
+    </div>
 
     <section class="steps">
       <h2>30-Second Chromebook Install</h2>
