@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChattyTur — Lightweight Bubble Chat for Chromebook</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --card: #0f172a;
+      --card-2: #16213a;
+      --border: #1e293b;
+      --teal: #14b8a6;
+      --teal-bright: #2dd4bf;
+      --indigo: #4f46e5;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #111f3d 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 42px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .safe-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .hero {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      margin: 12px 0 12px;
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .sub {
+      max-width: 560px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--teal), var(--indigo));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 17px;
+      padding: 15px 32px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(20, 184, 166, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dl-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(20, 184, 166, 0.45);
+    }
+    .meta-row {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hash-box {
+      margin: 18px auto 0;
+      max-width: 580px;
+      background: #080f1e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #94a3b8;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      background: var(--card-2);
+      color: var(--teal-bright);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--teal-bright);
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .steps {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .steps h2 {
+      margin: 0 0 16px;
+      font-size: 20px;
+    }
+    .step-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(20, 184, 166, 0.18);
+      color: var(--teal-bright);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    code {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+    }
+    pre {
+      background: #080f1e;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      overflow-x: auto;
+      margin: 12px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <svg viewBox="0 0 64 64" width="32" height="32" fill="none">
+          <defs>
+            <linearGradient id="logoGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#14B8A6"/>
+              <stop offset="100%" stop-color="#4F46E5"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 8C17.64 8 6 18.06 6 30.47c0 6.86 3.56 13.01 9.18 17.13L12.5 56l9.65-4.36c3.13.86 6.44 1.31 9.85 1.31 14.36 0 26-10.06 26-22.48C58 18.06 46.36 8 32 8Z" fill="url(#logoGrad)"/>
+          <path d="M21 29c0-5.52 4.92-10 11-10s11 4.48 11 10H21Z" fill="#FFFFFF" fill-opacity="0.92"/>
+          <circle cx="26.5" cy="34.5" r="2.5" fill="#FFFFFF"/>
+          <circle cx="37.5" cy="34.5" r="2.5" fill="#FFFFFF"/>
+          <path d="M28 39.5c2.2 1.8 5.8 1.8 8 0" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>ChattyTur</span>
+      </div>
+      <div class="safe-badge">✓ Verified Safe • Open Source</div>
+    </nav>
+
+    <section class="hero">
+      <h1>Instant Bubble Chat on Every Tab</h1>
+      <p class="sub">
+        Built for 4 GB RAM Chromebooks. Floats as a tiny 52 px bubble over your coding lessons,
+        expands into a 1/8-screen group chat, and sends instant camera selfies &amp; files with zero accounts.
+      </p>
+
+      <a class="dl-btn" href="./ChattyTur.zip" download="ChattyTur.zip">
+        ⬇ Download ChattyTur.zip (13.4 KB)
+      </a>
+
+      <div class="meta-row">
+        Manifest V3 Chrome Extension • Includes ready-to-load <code>ChattyTur/</code> folder (7 files)
+      </div>
+
+      <div class="hash-box">
+        <span id="shaText">SHA-256: ed6d7d45907e9ce3015b80d778e4e8cb600a0558c009071e31cf9b73c6eb1bd8</span>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('ed6d7d45907e9ce3015b80d778e4e8cb600a0558c009071e31cf9b73c6eb1bd8'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy Hash', 1500);">Copy Hash</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Ultra-Low RAM (~20 MB)</h3>
+        <p>One shared background WebSocket serves all open tabs so your coding editors stay fast.</p>
+      </div>
+      <div class="card">
+        <h3>Instant Camera Selfies</h3>
+        <p>Tap 📷 to snap a quick selfie and immediately shut off the webcam hardware right after.</p>
+      </div>
+      <div class="card">
+        <h3>1-Code Group Chats</h3>
+        <p>Create a <code>TUR-XXXX</code> room code and share it with friends—no sign-ups or emails needed.</p>
+      </div>
+    </div>
+
+    <section class="steps">
+      <h2>30-Second Chromebook Install</h2>
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div>Click <strong>Download ChattyTur.zip</strong> above, open your Chromebook <strong>Files</strong> app, right-click <code>ChattyTur.zip</code>, and click <strong>Extract all</strong>.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div>Open a new Chrome tab, go to <code>chrome://extensions</code>, and switch <strong>Developer mode</strong> ON in the top-right corner.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div>Click <strong>Load unpacked</strong>, select the extracted <code>ChattyTur</code> folder, and refresh any open webpage.</div>
+      </div>
+
+      <pre>ChattyTur.zip
+└── ChattyTur/
+    ├── manifest.json
+    ├── background.js
+    ├── content.js
+    ├── camera.html
+    ├── camera.js
+    ├── icon48.png
+    └── icon128.png</pre>
+    </section>
+  </div>
+</body>
+</html>
