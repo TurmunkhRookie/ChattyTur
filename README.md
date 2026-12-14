@@ -1,10 +1,14 @@
-# ChattyTur
+# ChattyTur v1.1.0
 
 Lightweight floating bubble group chat extension built for 4 GB RAM Chromebooks.
 
-## Download & Install
-1. Download **`ChattyTur.zip`** from the GitHub Pages site (or directly from this repository).
-2. Extract **`ChattyTur.zip`** — it contains the ready-made **`ChattyTur/`** folder with all 7 extension files inside.
-3. Open `chrome://extensions`, enable **Developer mode** (top-right), click **Load unpacked**, and select the **`ChattyTur`** folder.
+## What's New in v1.1.0
+- Fixed camera selfie preview layout so **Snap & Send** is always visible and clickable.
+- Minimized bubble badge now displays **`+1`**, **`+2`**, **`+3`**, etc. for incoming messages while minimized.
+- Added **`⚙️` Settings** menu with **Your Nickname**, **Group Chat Nickname** (Founder-controlled & live-synced), and **Founder 1-Click Invite File / Invite Link** downloads.
 
-- **SHA-256 (`ChattyTur.zip`):** `ed6d7d45907e9ce3015b80d778e4e8cb600a0558c009071e31cf9b73c6eb1bd8`
+## Download & Install
+1. Download **`ChattyTur.zip`** and extract it (creates the **`ChattyTur/`** folder with all 7 files).
+2. Open `chrome://extensions`, turn on **Developer mode** (top-right), click **Load unpacked**, and select the **`ChattyTur`** folder.
+
+- **SHA-256 (`ChattyTur.zip`):** `61916b60ead20eb9014e642eb0ed42e1830ac5d5e380316495d3492f1775e44b`
